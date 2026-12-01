@@ -1,0 +1,29 @@
+{
+  "_leia": "Correções manuais aplicadas por cima do Crossref (chave = DOI) e itens que não estão no Crossref (lista 'itens').",
+  "correcoes": {
+    "10.1051/0004-6361/202554320": {
+      "title": "The invisible threat: Assessing the collisional hazard posed by undiscovered Venus co-orbital asteroids"
+    },
+    "10.5194/egusphere-egu24-9846": {"year": 2024, "venue": "EGU General Assembly 2024"},
+    "10.5194/egusphere-egu24-17668": {"year": 2024, "venue": "EGU General Assembly 2024"},
+    "10.5194/epsc2024-707": {"venue": "Europlanet Science Congress 2024"},
+    "10.5194/epsc2024-433": {"venue": "Europlanet Science Congress 2024"},
+    "10.5194/epsc2024-26": {"venue": "Europlanet Science Congress 2024"},
+    "10.5194/epsc-dps2025-25": {"venue": "EPSC–DPS Joint Meeting 2025"},
+    "10.5194/epsc-dps2025-58": {"venue": "EPSC–DPS Joint Meeting 2025"},
+    "10.5194/epsc2026-76": {"venue": "Europlanet Science Congress 2026"},
+    "10.5194/epsc2026-64": {"venue": "Europlanet Science Congress 2026"},
+    "10.21203/rs.3.rs-2732068/v1": {"venue": "Research Square (preprint)"}
+  },
+  "itens": [
+    {
+      "kind": "preprint",
+      "doi": "10.48550/arXiv.2307.05002",
+      "url": "https://arxiv.org/abs/2307.05002",
+      "title": "Machine learning to predict the solar flux and geomagnetic indices to model density and drag in satellites",
+      "authors": [["S.", "Aljbaae"], ["J.", "Murcia-Pineros"], ["A. F. B. A.", "Prado"], ["R. V.", "Moraes"], ["V.", "Carruba"], ["G. A.", "Caritá"]],
+      "year": 2023,
+      "venue": "arXiv:2307.05002"
+    }
+  ]
+}

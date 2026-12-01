@@ -1,0 +1,41 @@
+# Publicações do site. Uma por linha: <tipo> <DOI> [nota]
+# tipos: article | chapter | preprint | abstract
+# nota opcional: erratum (errata e correções) — aparece como etiqueta
+# Depois de editar, rode:  python3 ferramentas/publicacoes.py
+article 10.1093/mnras/stac1606
+article 10.1007/s10569-022-10110-7
+article 10.1093/mnras/stad336
+article 10.1007/s11071-023-08779-y
+article 10.1007/s10569-023-10160-5
+article 10.3389/fspas.2023.1196223
+article 10.3847/2515-5172/ad7944 erratum
+article 10.3847/2515-5172/ad7261
+article 10.1093/mnras/stae1446
+article 10.1007/s10569-024-10181-8
+article 10.1093/mnras/stad3968
+article 10.1016/j.icarus.2024.116346
+article 10.1016/j.icarus.2025.116508
+article 10.1007/s11071-025-11014-5
+article 10.1007/s10509-025-04427-6
+article 10.1051/0004-6361/202554320
+article 10.3847/2515-5172/adeab3
+article 10.1007/s10509-025-04504-w erratum
+article 10.1016/j.cnsns.2026.109646
+article 10.1007/s10569-026-10275-5
+article 10.1016/j.pss.2026.106245
+article 10.1007/s10569-026-10312-3
+article 10.1016/j.asr.2026.08.061
+article 10.1016/j.pss.2026.106350
+article 10.5334/jors.743
+chapter 10.1016/b978-0-44-324770-5.00015-5
+chapter 10.1016/b978-0-44-324770-5.00006-4
+preprint 10.21203/rs.3.rs-2732068/v1
+abstract 10.5194/epsc2024-707
+abstract 10.5194/egusphere-egu24-9846
+abstract 10.5194/epsc2024-433
+abstract 10.5194/epsc2024-26
+abstract 10.5194/egusphere-egu24-17668
+abstract 10.5194/epsc-dps2025-25
+abstract 10.5194/epsc-dps2025-58
+abstract 10.5194/epsc2026-76
+abstract 10.5194/epsc2026-64

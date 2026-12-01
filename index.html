@@ -1,336 +1,783 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<title>Academic CV - Gabriel Antonio Caritá</title>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriel A. Caritá · Celestial Mechanics and Astrodynamics</title>
+<meta name="description" content="Gabriel A. Caritá, postdoctoral researcher at UNESP (Rio Claro, Brazil): retrograde mean motion resonances, orbital transfers, metaheuristic optimization and machine learning for small bodies.">
+<meta name="author" content="Gabriel A. Caritá">
+<meta name="theme-color" content="#0e1217">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel A. Caritá · Celestial Mechanics and Astrodynamics">
+<meta property="og:description" content="Postdoctoral researcher at UNESP: retrograde resonances, orbital transfers, metaheuristics and machine learning for small bodies.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%23a8873a'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='7' fill='none' stroke='%231d3557' stroke-width='2.2' transform='rotate(-25 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('gc-theme'); } catch (e) {}
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <style>
-html,body,h1,h2,h3,h4,h5,h6 {
-  font-family: "Roboto", sans-serif;
-}
+  :root {
+    --paper: #f6f5f1; --raised: #fdfcf9; --ink: #15191f; --ink-2: #4d5662; --ink-3: #868d96;
+    --navy: #1d3557; --navy-soft: #e8edf3; --gold: #a8873a; --gold-ink: #7d6224; --gold-soft: #f3ecdb;
+    --rule: #dedbd2; --rule-2: #ebe8e0; color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e1217; --raised: #141920; --ink: #e8e6e1; --ink-2: #a3a9b1; --ink-3: #6c737c;
+    --navy: #93b2da; --navy-soft: #18212d; --gold: #d4b062; --gold-ink: #d4b062; --gold-soft: #221d12;
+    --rule: #262c34; --rule-2: #1c2229; color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] {
+      --paper: #0e1217; --raised: #141920; --ink: #e8e6e1; --ink-2: #a3a9b1; --ink-3: #6c737c;
+      --navy: #93b2da; --navy-soft: #18212d; --gold: #d4b062; --gold-ink: #d4b062; --gold-soft: #221d12;
+      --rule: #262c34; --rule-2: #1c2229; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; line-height: 1.7; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; text-wrap: balance; letter-spacing: -0.005em; }
+  a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--navy) 40%, transparent); }
+  a:hover { text-decoration-color: var(--navy); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: 'IBM Plex Mono', Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
 
-/* Light gray theme */
-.w3-text-teal,
-.w3-hover-text-teal:hover {
-  color: #6f6f6f !important;
-}
+  /* ---------- header ---------- */
+  header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule-2); }
+  .bar { display: flex; align-items: center; gap: 2rem; height: 3.6rem; }
+  .brand { font-family: 'Fraunces', serif; font-size: 1.08rem; text-decoration: none; color: var(--ink); letter-spacing: 0.01em; }
+  nav.primary { margin-left: auto; }
+  nav.primary ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; }
+  nav.primary a { font-size: 0.92rem; text-decoration: none; color: var(--ink-2); transition: color .2s; }
+  nav.primary a:hover { color: var(--ink); }
+  .icon-btn { background: none; border: 1px solid var(--rule); border-radius: 50%; width: 2rem; height: 2rem; display: grid; place-items: center; color: var(--ink-2); cursor: pointer; padding: 0; }
+  .icon-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+  .icon-btn svg { width: 15px; height: 15px; }
+  .sun { display: none; }
+  :root[data-theme="dark"] .sun { display: block; } :root[data-theme="dark"] .moon { display: none; }
+  @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .sun { display: block; } :root[data-theme="auto"] .moon { display: none; } }
 
-.w3-teal,
-.w3-hover-teal:hover {
-  background-color: #d9d9d9 !important;
-  color: #000 !important;
-}
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 4rem; align-items: center; padding: 4.5rem 0 4rem; }
+  .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 1.6rem; box-shadow: 0 0 0 1px var(--rule), 0 0 0 6px var(--paper), 0 0 0 7px var(--rule-2); }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 0.9rem; }
+  h1.name { font-size: clamp(2.4rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.02; margin: 0 0 1rem; letter-spacing: -0.02em; }
+  .tagline { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 1.28rem; line-height: 1.45; color: var(--ink-2); margin: 0 0 1.8rem; max-width: 30rem; }
+  .degrees { list-style: none; padding: 0; margin: 0 0 1.8rem; border-top: 1px solid var(--rule); max-width: 34rem; }
+  .degrees li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.8rem; padding: 0.45rem 0; border-bottom: 1px solid var(--rule-2); font-size: 0.95rem; color: var(--ink-2); }
+  .degrees .yr { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--navy); padding-top: 0.15rem; }
+  .degrees b { font-weight: 600; color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; font-size: 0.95rem; }
+  .links a[hidden] { display: none; }
+  .links a { text-decoration: none; color: var(--ink-2); border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
+  .links a:hover { color: var(--navy); border-color: var(--navy); }
+
+  /* ---------- figures (canvas) ---------- */
+  figure.plate { margin: 0; }
+  .plate-frame { background: var(--raised); border: 1px solid var(--rule); border-radius: 3px; position: relative; }
+  .plate canvas { display: block; width: 100%; aspect-ratio: 1 / 1; }
+  .plate-label { position: absolute; left: 0.9rem; top: 0.7rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .plate-tag { position: absolute; right: 0.9rem; top: 0.7rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--navy); }
+  figcaption { font-size: 0.86rem; line-height: 1.55; color: var(--ink-2); margin-top: 0.8rem; }
+  figcaption b { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-right: 0.35rem; }
+  .key { white-space: nowrap; }
+  .sw { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: 0.3em; margin-right: 0.2rem; }
+  .sw.dash { border-top-style: dashed; border-top-width: 1.5px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; vertical-align: 0.12em; margin-right: 0.2rem; }
+  .ring { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gold); vertical-align: 0.05em; margin-right: 0.2rem; }
+
+  .transfer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .transfer-status { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--ink-2); margin-top: 0.8rem; padding: 0.5rem 0; border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
+  .transfer-status .phase { color: var(--gold-ink); }
+  .replay { background: none; border: none; padding: 0; font: inherit; color: var(--navy); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- sections ---------- */
+  section.block { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2.5rem; padding: 3.6rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 3.6rem; }
+  section.block > header h2 { font-size: 1.55rem; margin: 0; line-height: 1.15; position: sticky; top: 5.2rem; }
+  section.block > header .num { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--gold-ink); margin-bottom: 0.4rem; font-weight: 400; }
+  .prose p { margin: 0 0 1.05rem; max-width: 40rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose p:first-child { font-family: 'Fraunces', serif; font-weight: 300; font-size: 1.22rem; line-height: 1.6; color: var(--ink); }
+
+  .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.6rem; list-style: none; padding: 0; margin: 0 0 3rem; counter-reset: area; }
+  .areas li { padding: 1.1rem 0; border-top: 1px solid var(--rule-2); counter-increment: area; }
+  .areas h3 { margin: 0 0 0.3rem; font-size: 1.12rem; }
+  .areas h3::before { content: counter(area, upper-roman) "."; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--gold-ink); margin-right: 0.6rem; vertical-align: 2px; }
+  .areas p { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.55; }
+  h3.fig-title { font-size: 1.2rem; margin: 0 0 0.3rem; }
+  .fig-sub { color: var(--ink-2); font-size: 0.95rem; margin: 0 0 1.2rem; max-width: 44rem; }
+
+  /* ---------- publications ---------- */
+  .stats { display: flex; flex-wrap: wrap; gap: 0.5rem 2.6rem; margin: 0 0 1.6rem; }
+  .stat b { display: block; font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 300; line-height: 1; color: var(--navy); }
+  .stat span { font-size: 0.84rem; color: var(--ink-2); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: baseline; padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); margin-bottom: 0.4rem; }
+  .filter { background: none; border: none; padding: 0.15rem 0; font: inherit; font-size: 0.9rem; color: var(--ink-3); cursor: pointer; border-bottom: 1px solid transparent; }
+  .filter:hover { color: var(--ink); }
+  .filter[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+  .filter .n { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; margin-left: 0.3rem; color: var(--ink-3); }
+  #pub-search { margin-left: auto; flex: 0 1 230px; min-width: 160px; font: inherit; font-size: 0.88rem; padding: 0.3rem 0.1rem; border: none; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); }
+  #pub-search:focus { outline: none; border-bottom-color: var(--navy); }
+  .year-group { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--rule-2); }
+  .year-group:last-child { border-bottom: none; }
+  .year-head { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--gold-ink); padding-top: 1.15rem; margin: 0; }
+  .pub-list { list-style: none; padding: 0; margin: 0; }
+  .pub-list li { padding: 1rem 0; }
+  .pub-list li + li { border-top: 1px dashed var(--rule-2); }
+  .pub-list .title { font-family: 'Fraunces', serif; font-size: 1.04rem; line-height: 1.38; margin: 0 0 0.25rem; }
+  .pub-list .authors { color: var(--ink-2); font-size: 0.88rem; margin: 0; line-height: 1.5; }
+  .pub-list .authors .me { color: var(--ink); font-weight: 600; }
+  .pub-list .venue { color: var(--ink-2); font-size: 0.88rem; margin: 0.1rem 0 0; }
+  .pub-list .venue i { color: var(--ink); }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.08rem 0.35rem; border-radius: 2px; margin-left: 0.45rem; vertical-align: 3px; color: var(--gold-ink); background: var(--gold-soft); white-space: nowrap; }
+  .tag.first { color: var(--navy); background: var(--navy-soft); }
+  .pub-actions { display: inline; margin-left: 0.6rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; }
+  .pub-actions a, .pub-actions button { background: none; border: none; padding: 0; font: inherit; color: var(--navy); cursor: pointer; text-decoration: none; }
+  .pub-actions a:hover, .pub-actions button:hover { text-decoration: underline; }
+  .pub-actions .sep { color: var(--ink-3); margin: 0 0.35rem; }
+  .empty { color: var(--ink-2); font-style: italic; padding: 1rem 0; }
+
+  /* ---------- career, teaching, awards ---------- */
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; padding: 1.05rem 0; border-top: 1px solid var(--rule-2); }
+  .timeline li:first-child { border-top: none; padding-top: 0.2rem; }
+  .timeline .when { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--navy); padding-top: 0.3rem; }
+  .timeline h3 { margin: 0; font-size: 1.1rem; }
+  .timeline .where { margin: 0.05rem 0 0; font-size: 0.95rem; }
+  .timeline .detail { margin: 0.2rem 0 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
+  .timeline .detail i { color: var(--ink); }
+  h3.sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0 0 0.8rem; }
+  .gap-top { margin-top: 2.8rem !important; }
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--rule-2); font-size: 0.96rem; line-height: 1.5; }
+  .plain li:first-child { border-top: none; padding-top: 0.1rem; }
+  .plain .yr { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--navy); padding-top: 0.2rem; }
+  .plain .muted { display: block; color: var(--ink-2); font-size: 0.88rem; margin-top: 0.1rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem; }
+  .journals { columns: 2; column-gap: 2rem; list-style: none; padding: 0; margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+  .journals li { padding: 0.25rem 0; break-inside: avoid; font-style: italic; }
+  .small { margin: 0; font-size: 0.94rem; color: var(--ink-2); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem; }
+  .contact-grid p { margin: 0 0 0.8rem; }
+  .email { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 300; }
+  .profiles { list-style: none; padding: 0; margin: 0; }
+  .profiles li { border-top: 1px solid var(--rule-2); }
+  .profiles li:first-child { border-top: none; }
+  .profiles li[hidden] { display: none; }
+  .profiles a { display: flex; justify-content: space-between; padding: 0.5rem 0; text-decoration: none; color: var(--ink); font-size: 0.96rem; }
+  .profiles a::after { content: "↗"; color: var(--ink-3); }
+  .profiles a:hover { color: var(--navy); }
+
+  footer.site { border-top: 1px solid var(--rule); padding: 3rem 0 3.5rem; color: var(--ink-2); }
+  blockquote { margin: 0 auto 1.6rem; max-width: 36rem; text-align: center; font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 1.15rem; line-height: 1.5; color: var(--ink-2); }
+  blockquote cite { display: block; font-style: normal; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.7rem; color: var(--ink-3); }
+  .copyright { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ink-3); margin: 0; }
+
+  dialog#bibtex-modal { border: 1px solid var(--rule); border-radius: 4px; padding: 1.6rem; max-width: 660px; width: 92vw; background: var(--raised); color: var(--ink); }
+  dialog#bibtex-modal::backdrop { background: rgba(8, 11, 16, 0.55); backdrop-filter: blur(2px); }
+  dialog#bibtex-modal h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+  dialog#bibtex-modal .ref { color: var(--ink-2); font-size: 0.86rem; margin: 0 0 0.9rem; }
+  dialog#bibtex-modal pre { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; white-space: pre-wrap; word-break: break-word; background: var(--navy-soft); padding: 0.9rem; border-radius: 3px; max-height: 50vh; overflow: auto; margin: 0; }
+  .modal-actions { display: flex; gap: 1.2rem; margin-top: 1rem; justify-content: flex-end; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+  .modal-actions button { background: none; border: none; padding: 0; font: inherit; color: var(--navy); cursor: pointer; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 2.4rem; padding-top: 3rem; }
+    .hero figure { max-width: 420px; }
+    section.block { grid-template-columns: 1fr; gap: 1.4rem; padding: 2.8rem 0; }
+    section.block > header h2 { position: static; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 1.25rem; }
+    .bar { height: auto; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap; gap: 0.5rem 1rem; }
+    header.site { position: static; }
+    nav.primary { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+    nav.primary ul { gap: 1.1rem; }
+    nav.primary a { white-space: nowrap; font-size: 0.88rem; }
+    .icon-btn { margin-left: auto; }
+    .areas, .two-col, .contact-grid, .transfer-grid { grid-template-columns: 1fr; }
+    .journals { columns: 1; }
+    .timeline li, .plain li { grid-template-columns: 1fr; gap: 0.1rem; }
+    .year-group { grid-template-columns: 1fr; gap: 0; }
+    .year-head { padding-top: 1rem; }
+    #pub-search { margin-left: 0; flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    header.site, figure.plate, .filters, .pub-actions, .icon-btn, #transfer { display: none !important; }
+    body { background: #fff; color: #000; }
+  }
 </style>
 </head>
+<body>
 
-<body class="w3-light-grey">
-
-<div class="w3-content w3-margin-top" style="max-width:1400px;">
-  <div class="w3-row-padding">
-
-    <!-- LEFT COLUMN -->
-    <div class="w3-third">
-
-      <div class="w3-white w3-text-grey w3-card-4">
-        <div class="w3-container w3-padding-16">
-          <h2 class="w3-text-black">Gabriel Antonio Caritá</h2>
-
-          <p>
-            <i class="fa fa-briefcase fa-fw w3-margin-right w3-large w3-text-teal"></i>
-            Postdoctoral Researcher – Astronomy & Astrodynamics
-          </p>
-
-          <p>
-            <i class="fa fa-university fa-fw w3-margin-right w3-large w3-text-teal"></i>
-            São Paulo State University (UNESP)
-          </p>
-
-          <p>
-            <i class="fa fa-home fa-fw w3-margin-right w3-large w3-text-teal"></i>
-            Rio Claro, Brazil
-          </p>
-
-          <p>
-            <i class="fa fa-envelope fa-fw w3-margin-right w3-large w3-text-teal"></i>
-            ga.carita@unesp.br
-          </p>
-
-          <hr>
-
-          <!-- SKILLS -->
-          <p class="w3-large">
-            <b><i class="fa fa-asterisk fa-fw w3-margin-right w3-text-teal"></i>Skills</b>
-          </p>
-
-          <p><b>Programming</b></p>
-          <p class="w3-small">Python, Julia, Scientific Computing</p>
-
-          <p><b>Machine Learning</b></p>
-          <p class="w3-small">Applied to Astrodynamics and Space Systems</p>
-
-          <p><b>Orbital Dynamics & Celestial Mechanics</b></p>
-          <p class="w3-small">Resonant dynamics and Orbital Transfers</p>
-
-
-          <hr>
-
-          <!-- LANGUAGES -->
-          <p class="w3-large">
-            <b><i class="fa fa-globe fa-fw w3-margin-right w3-text-teal"></i>Languages</b>
-          </p>
-
-          <p>Portuguese</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:18px;width:100%"></div>
-          </div>
-
-          <p>English</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:18px;width:90%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TEACHING / CLASSES -->
-      <div class="w3-card w3-white w3-center w3-margin-top w3-padding-24">
-        <a href="aulas/index_aulas.html" target="_blank" style="text-decoration:none">
-          <i class="fa fa-folder-open w3-text-teal" style="font-size:64px"></i>
-          <h3 class="w3-margin-top">Materials</h3>
-          <p class="w3-small">Notes and resources on numerical methods in JULIA</p>
-        </a>
-      </div>
-
-    </div>
-
-    <!-- RIGHT COLUMN -->
-    <div class="w3-twothird">
-
-      <!-- PROFILE -->
-      <div class="w3-container w3-card w3-white w3-margin-bottom">
-        <h2 class="w3-padding-16 w3-text-grey">
-          <i class="fa fa-user fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
-          Profile
-        </h2>
-
-        <p>
-          I am currently a Postdoctoral Researcher at São Paulo State University (UNESP),
-          Institute of Geosciences and Exact Sciences (IGCE), Department of Applied Mathematics
-          and Statistics (DEMAC).
-        </p>
-
-        <p>
-          I completed my Ph.D. at the National Institute for Space Research (INPE)
-          (2022–2025) in the Graduate Program in Space Engineering and Technology.
-          During my doctoral studies, I spent one year (2023–2024) as a Visiting Researcher
-          at the Department of Planetary Science of the German Aerospace Center
-          (DLR – Deutsches Zentrum für Luft- und Raumfahrt), in Berlin, Germany.
-        </p>
-
-        <p>
-          I hold a Master’s degree in Physics (Applied Physics) from São Paulo State University
-          (UNESP), Rio Claro Campus (2020–2022), and a Bachelor’s degree in Physics Education
-          from the Federal University of São Carlos (UFSCar), Araras Campus (2015–2019).
-        </p>
-
-        <p>
-          My research experience includes Orbital Dynamics with emphasis on retrograde orbits
-          in planetary systems, orbital transfers, and machine learning applications.
-          I also have experience in computational simulations of molecular optical properties
-          and physics teaching instrumentation.
-        </p>
-
-        <p>
-          My current research interests include Celestial Mechanics, Astrodynamics,
-          and Machine Learning.
-        </p>
-      </div>
-
-      <!-- PROFESSIONAL CAREER -->
-      <div class="w3-container w3-card w3-white w3-margin-bottom">
-        <h2 class="w3-padding-16 w3-text-grey">
-          <i class="fa fa-suitcase fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
-          Professional Career
-        </h2>
-
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Postdoctoral Researcher</b></h5>
-          <h6 class="w3-text-teal">
-            <i class="fa fa-calendar fa-fw w3-margin-right"></i>2025 – Present
-          </h6>
-          <p>
-            São Paulo State University (UNESP). Research in Astrodynamics,
-            Celestial Mechanics, and Machine Learning applied to space systems.
-          </p>
-        </div>
-
-          <div class="w3-container">
-          <h5 class="w3-opacity"><b>Visiting Researcher</b></h5>
-          <h6 class="w3-text-teal">
-            <i class="fa fa-calendar fa-fw w3-margin-right"></i>2023 – 2024
-          </h6>
-          <p>
-          
-          at the Department of Planetary Science of the German Aerospace Center
-          (DLR – Deutsches Zentrum für Luft- und Raumfahrt), Berlin, Germany
-          </p>
-        </div>
-        
-      </div>
-
-
-
-
-      <!-- PUBLICATIONS -->
-      <div class="w3-container w3-card w3-white w3-margin-bottom">
-        <h2 class="w3-padding-16 w3-text-grey">
-          <i class="fa fa-book fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
-          Publications
-        </h2>
-
-        <div class="w3-container">
-          <p>
-            Author(s). <i>Title of the paper</i>. Journal Name, Year.
-          </p>
-          <hr>
-          <p>
-
-
-<br>
-- Caritá, Gabriel Antonio, Alan Cefali Signor, and Maria Helena Moreira Morais. "A numerical study of the 1/2, 2/1, and 1/1 retrograde mean motion resonances in planetary systems." Monthly Notices of the Royal Astronomical Society 515.2 (2022): 2280-2292.
-<br>
-<br>
-
-- Carruba, Valerio, et al. "Optimization of artificial neural networks models applied to the identification of images of asteroids’ resonant arguments." Celestial Mechanics and Dynamical Astronomy 134.6 (2022): 59.
-<br>
-<br>
-
-- AC Signor, GA Caritá, MHM Morais (2023). A numerical study of fourth- and fifth-order retrograde mean motion resonances in planetary systems. Monthly Notices of the Royal Astronomical Society, 520(3), 4696–4714. https://doi.org/10.1093/mnras/stad336
-
-<br>
-<br>
- - Caritá, G. A., Signor, A. C., Morais, M. H. M., de Carvalho, R. E., & Prado, A. F. B. A. (2023). Retrograde resonances at high mass ratio in the circular restricted 3-body problem. Nonlinear Dynamics, 111(18), 17021–17035.https://doi.org/10.1007/s11071-023-08779-y
-<br>
-<br>
-- Aljbaae, S., Murcia-Pineros, J., Prado, A. F. B. A., Moraes, R. V., Carruba, V., & Caritá, G. A. (2023). Machine learning to predict the solar flux and geomagnetic indices to model density and drag in satellites. arXiv preprint arXiv:2307.05002. https://doi.org/10.48550/arXiv.2307.05002
-<br>
-<br>
-- Caritá, G. A., Aljbaae, S., Prado, A. F. B. A., Signor, A. C., Morais, M. H. M., & Sanchez, D. M. (2023). Analysis of the natural orbits around Io. Celestial Mechanics and Dynamical Astronomy, 135(5), 46. https://doi.org/10.1007/s10569-023-10160-5
-<br>
-<br>
-- Carruba, V., Aljbaae, S., Knezevic, Z., Mahlke, M., Masiero, J., Roig, F., ... & Cvetkovic, S. (2023). Deep learning classification of asteroids in g-type secular resonances. https://doi.org/10.21203/rs.3.rs-2732068/v1
-<br>
-<br>
-- Carruba, V., Aljbaae, S., Caritá, G., Lourenço, M. V. F., Martins, B. S., & Alves, A. A. (2023). Imbalanced classification applied to asteroid resonant dynamics. Frontiers in Astronomy and Space Sciences, 10, 1196223. https://doi.org/10.3389/fspas.2023.1196223
-<br>
-<br>
-- Carruba, V., Moreira Morais, M. H., Mourão, D. C., Araujo, R. A., Aljbaae, S., Caritá, G., & Domingos, R. C. (2024). Erratum:“New Transient Co-orbital Asteroids of Venus”(2024, RNAAS, 8, 213). Research Notes of the AAS, 8(9), 226.  DOI 10.3847/2515-5172/ad7944
-<br>
-<br>
-- Carruba, V., Moreira Morais, M. H., Mourão, D. C., Araujo, R. A., Aljbaae, S., Caritá, G., & Domingos, R. C. (2024). New transient co-orbital asteroids of venus. Research Notes of the AAS, 8(8), 213. DOI 10.3847/2515-5172/ad7261
-<br>
-<br>
-- Parihar, T., Hussmann, H., Wickhusen, K., Caritá, G., Stark, A., Oberst, J., ... & Matar, J. (2024). Numerical analysis of polar orbits for future Enceladus missions (No. EPSC2024-707). Copernicus Meetings. https://doi.org/10.5194/epsc2024-707
-<br>
-<br>
-- Carruba, V., Aljbaae, S., Domingos, R. C., Caritá, G., Alves, A., & Delfino, E. M. D. S. (2024). Digitally filtered resonant arguments for deep learning classification of asteroids in secular resonances. Monthly Notices of the Royal Astronomical Society, 531(4), 4432-4443. https://doi.org/10.1093/mnras/stae1446
-<br>
-<br>
-- Caritá, G., Hussmann, H., de Almeida Prado, A. F. B., Callegari, N., Morais, M. H. M., & de Carvalho, R. E. (2024). Planar dynamics of non-spherical close tidally locked binaries asteroids (No. EGU24-9846). Copernicus Meetings. https://doi.org/10.5194/egusphere-egu24-9846
-<br>
-<br>
-- Caritá, G. A., Aljbaae, S., Morais, M. H. M., Signor, A. C., Carruba, V., Prado, A. F., & Hussmann, H. (2024). Image classification of retrograde resonance in the planar circular restricted three-body problem. Celestial Mechanics and Dynamical Astronomy, 136(2), 10. https://doi.org/10.1007/s10569-024-10181-8
-<br>
-<br>
-- Carruba, V., Aljbaae, S., Knežević, Z., Mahlke, M., Masiero, J. R., Roig, F., ... & Destouni, S. C. (2024). On the identification of the first two young asteroid families in g-type non-linear secular resonances. Monthly Notices of the Royal Astronomical Society, 528(1), 796-814. https://doi.org/10.1093/mnras/stad3968
-<br>
-<br>
-- Carruba, V., Aljbaae, S., Smirnov, E., & Caritá, G. (2025). Vision Transformers for identifying asteroids interacting with secular resonances. Icarus, 425, 116346. https://doi.org/10.1016/j.icarus.2024.116346
-<br>
-<br>
-- Caritá, G., Alves, A. A., & Carruba, V. (2025). Chaotic dynamics. In Machine Learning for Small Bodies in the Solar System (pp. 273-293). Elsevier. https://doi.org/10.1016/B978-0-44-324770-5.00015-5
-<br>
-<br>
-- Carruba, V., Di Ruzza, S., Caritá, G., Aljbaae, S., Domingos, R. C., Huaman, M., ... & Silva, V. R. (2025). Time scales for Co-orbital Cycles of Venus Trojans Asteroids. Icarus, 433, 116508. https://doi.org/10.1016/j.icarus.2025.116508
-<br>
-<br>
-- Carruba, V., Smirnov, E., Caritá, G., & Oszkiewicz, D. (2025). Artificial intelligence and machine learning methods in celestial mechanics. In Machine Learning for Small Bodies in the Solar System (pp. 1-32). Elsevier. https://doi.org/10.1016/B978-0-44-324770-5.00006-4
-<br>
-<br>
-- Caritá, G. A., Hussmann, H., Prado, A. F. B. A., Callegari Jr., N., Morais, M. H. M., & de Carvalho, R. E. (2025). Planar dynamics of non-spherical close tidally locked binaries and the restricted three-body problem. Nonlinear Dynamics, 113, 16343–16366. https://doi.org/10.1007/s11071-025-11014-5
-<br>
-<br>
-- Caritá, G. A., Morais, M. H. M., Aljbaae, S., & Prado, A. F. B. A. (2025). Investigation of optimal transfers to retrograde co-orbital orbits in the Earth-Moon system. Astrophysics and Space Science, 370(4), 36. https://doi.org/10.1007/s10509-025-04427-6
-<br>
-<br>
-- CARRUBA, V. et al. The invisible threat-Assessing the collisional hazard posed by undiscovered Venus co-orbital asteroids. Astronomy & Astrophysics, v. 699, p. A86, 2025.
-<br>
-<br>
-- Carruba, V., Caritá, G., Aljbaae, S., Domingos, R. C., & Winter, O. C. (2025). 2025 FP4: A New Transient Co-orbital Asteroid of Earth. Research Notes of the AAS, 9(7), 163.
-<br>
-<br>
-- Caritá, G. A., Morais, M. H. M., Aljbaae, S., & Prado, A. F. B. A. (2025). Correction to: Investigation of optimal transfers to retrograde co-orbital orbits in the Earth-Moon system. Astrophysics and Space Science, 370(10), 106.
-<br>
-<br>
-- Caritá, G. A., et al. "A numerical analysis of planar colliding binary companions." Communications in Nonlinear Science and Numerical Simulation (2026): 109646.
-<br>
-<br>
-          </p>
-          <!-- Add more publications as needed -->
-        </div>
-      </div>
-
-      <!-- EDUCATION -->
-      <div class="w3-container w3-card w3-white">
-        <h2 class="w3-padding-16 w3-text-grey">
-          <i class="fa fa-graduation-cap fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
-          Education
-        </h2>
-
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Ph.D. in Space Engineering and Technology</b></h5>
-          <h6 class="w3-text-teal">
-            <i class="fa fa-calendar fa-fw w3-margin-right"></i>2022 – 2025
-          </h6>
-          <p>National Institute for Space Research (INPE)</p>
-          <hr>
-        </div>
-
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>M.Sc. in Physics (Applied Physics)</b></h5>
-          <h6 class="w3-text-teal">
-            <i class="fa fa-calendar fa-fw w3-margin-right"></i>2020 – 2022
-          </h6>
-          <p>São Paulo State University (UNESP) – Rio Claro</p>
-          <hr>
-        </div>
-
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>B.Sc. in Physics</b></h5>
-          <h6 class="w3-text-teal">
-            <i class="fa fa-calendar fa-fw w3-margin-right"></i>2015 – 2019
-          </h6>
-          <p>Federal University of São Carlos (UFSCar) – Araras</p>
-        </div>
-      </div>
-
-    </div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Gabriel A. Caritá</a>
+    <nav class="primary" aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
-</div>
+</header>
 
-<footer class="w3-container w3-light-grey w3-center w3-margin-top w3-padding-16">
-  <a href="https://www.linkedin.com/in/gabriel-carit%C3%A1-b40641394/?originalSubdomain=br" target="_blank">
-    <i class="fa fa-linkedin w3-hover-opacity w3-xlarge"></i>
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/gacarita/" target="_blank">
-    <i class="fa fa-github w3-hover-opacity w3-xlarge"></i>
-  </a>
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <div>
+      <img class="avatar" src="assets/gabriel.jpg" alt="Gabriel A. Caritá" width="112" height="112">
+      <p class="eyebrow">Postdoctoral Researcher · UNESP, Brazil</p>
+      <h1 class="name">Gabriel A. Caritá</h1>
+      <p class="tagline">Celestial mechanics, astrodynamics and machine learning for small bodies.</p>
+      <ul class="degrees">
+        <li><span class="yr">2025–</span><span><b>Postdoc</b>, Space Engineering and Celestial Mechanics, UNESP</span></li>
+        <li><span class="yr">2025</span><span><b>Ph.D.</b>, Space Engineering and Technology, INPE</span></li>
+        <li><span class="yr">2022</span><span><b>M.Sc.</b>, Applied Physics, UNESP</span></li>
+        <li><span class="yr">2020</span><span><b>B.Sc.</b>, Physics, UFSCar</span></li>
+      </ul>
+      <div class="links">
+        <a href="mailto:ga.carita@unesp.br">ga.carita@unesp.br</a>
+        <a href="#publications">Publications</a>
+        <a href="cv.pdf" id="cv-link" hidden>CV (PDF)</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <div class="plate-frame">
+        <span class="plate-label">Co-rotating frame</span>
+        <span class="plate-tag mono" id="res-tag">T/T′ = 1/2</span>
+        <canvas id="res-canvas" aria-label="Animation of retrograde resonant orbits in the frame rotating with the perturber" role="img"></canvas>
+      </div>
+      <figcaption><b>Fig. 1</b>Retrograde resonant orbits seen in the frame that rotates with the perturber
+        (<span class="key"><span class="dot" style="background:var(--ink-3)"></span> perturber</span> on its
+        <span class="key"><span class="sw dash" style="border-color:var(--ink-3)"></span> orbit</span>;
+        <span class="key"><span class="dot" style="background:var(--gold)"></span> central body</span>;
+        <span class="key"><span class="sw" style="border-color:var(--navy)"></span> particle</span>).
+        The period ratio T/T′ cycles through 1/2, 1/1 and 2/1.</figcaption>
+    </figure>
+  </section>
+
+  <section class="block" id="about">
+    <header><h2><span class="num">01</span>About</h2></header>
+    <div class="prose">
+      <p>I am a postdoctoral researcher in Space Engineering and Celestial Mechanics at São Paulo State University (UNESP), Rio Claro, with funding from FAPESP. I hold a Ph.D. in Space Engineering and Technology from the National Institute for Space Research (INPE), which included one year as a visiting researcher at the DLR Institute of Planetary Research in Berlin, an M.Sc. in Applied Physics from UNESP and a B.Sc. in Physics from the Federal University of São Carlos (UFSCar).</p>
+      <p>My work is in celestial mechanics and astrodynamics. I study retrograde mean motion resonances, from planetary systems to the Earth–Moon system, and use them to design orbital transfers in the restricted three- and four-body problems, computed with metaheuristic optimizers such as differential evolution. I have also worked on natural orbits around Io, polar orbits for Enceladus missions and the full two-body problem of close and colliding binary asteroids.</p>
+      <p>I am a member of the Machine Learning Applied to Small Bodies (MASB) group, led by Prof. Valerio Carruba, and a junior member of the Brazilian Participation Group in the Vera C. Rubin Observatory Legacy Survey of Space and Time (BPG-LSST), where we apply machine learning to the identification of resonant asteroids. I write my numerical work in Julia and Python and run it on high-performance computing clusters.</p>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <header><h2><span class="num">02</span>Research</h2></header>
+    <div>
+      <ul class="areas">
+        <li><h3>Retrograde resonances</h3><p>Stability and resonant dynamics of retrograde orbits in planetary systems, at high mass ratios and in the Earth–Moon system.</p></li>
+        <li><h3>Orbital transfers</h3><p>Bi-impulsive transfers from low Earth orbit to retrograde resonant and co-orbital orbits in the CR3BP and the bicircular four-body problem.</p></li>
+        <li><h3>Metaheuristic optimization</h3><p>Differential evolution and its adaptive variants, compared with other global optimizers, applied to trajectory design.</p></li>
+        <li><h3>Machine learning for small bodies</h3><p>Image-based classification of resonant arguments, asteroids in secular and mean motion resonances, and data from the Rubin Observatory.</p></li>
+        <li><h3>Binary asteroids</h3><p>Full two-body problem of non-spherical, tidally locked and colliding binaries, and its role in the formation of contact binaries.</p></li>
+        <li><h3>Co-orbitals and planetary satellites</h3><p>Co-orbital asteroids of Venus and the Earth, natural orbits around Io and polar orbits for future Enceladus missions.</p></li>
+      </ul>
+
+      <div id="transfer">
+        <h3 class="fig-title">From low Earth orbit to a retrograde resonance</h3>
+        <p class="fig-sub">The same trajectory in two frames: fixed to the stars, and rotating with the Moon. In the rotating frame, the resonant orbit closes on itself.</p>
+        <figure class="plate">
+          <div class="transfer-grid">
+            <div class="plate-frame"><span class="plate-label">Inertial frame</span><canvas id="tr-inertial" role="img" aria-label="Transfer in the inertial frame"></canvas></div>
+            <div class="plate-frame"><span class="plate-label">Frame rotating with the Moon</span><canvas id="tr-rotating" role="img" aria-label="Transfer in the frame rotating with the Moon"></canvas></div>
+          </div>
+          <div class="transfer-status"><span class="phase" id="tr-phase">departure from LEO · Δv₁</span><span><span id="tr-time">t = 0.0 days</span> · <button type="button" class="replay" id="tr-replay">replay</button></span></div>
+          <figcaption><b>Fig. 2</b>Two-body sketch of a bi-impulsive transfer.
+            <span class="key"><span class="dot" style="background:var(--gold)"></span> Earth</span>,
+            <span class="key"><span class="dot" style="background:var(--ink-3)"></span> Moon</span> and its
+            <span class="key"><span class="sw dash" style="border-color:var(--ink-3)"></span> orbit</span>;
+            <span class="key"><span class="sw" style="border-color:var(--gold)"></span> transfer arc</span>;
+            <span class="key"><span class="sw" style="border-color:var(--navy)"></span> retrograde resonant orbit</span> with period ratio T/T<sub>Moon</sub> = 1/2;
+            <span class="key"><span class="ring"></span> impulses</span>.
+            The spacecraft leaves a retrograde 200 km orbit with Δv₁, coasts for about 4.6 days to apogee and is inserted with Δv₂.
+            The optimized transfers in the papers are computed in the CR3BP and BCR4BP, with the gravity of the Moon and the Sun.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="publications">
+    <header><h2><span class="num">03</span>Publications</h2></header>
+    <div>
+      <div class="stats" id="pub-stats"></div>
+      <div class="filters" role="group" aria-label="Filter publications" id="pub-filters"></div>
+      <div id="pub-out"></div>
+      <noscript><p>Please enable JavaScript to see the list of publications.</p></noscript>
+    </div>
+  </section>
+
+  <section class="block" id="career">
+    <header><h2><span class="num">04</span>Career</h2></header>
+    <div>
+      <ul class="timeline">
+        <li><span class="when">2025 – now</span><div>
+          <h3>Postdoctoral researcher</h3>
+          <p class="where">São Paulo State University (UNESP), Brazil</p>
+          <p class="detail"><i>Orbital transfers using resonances.</i> Supervisor: Prof. Maria Helena Moreira Morais. Funding: FAPESP.</p></div></li>
+        <li><span class="when">2023 – 2024</span><div>
+          <h3>Visiting researcher</h3>
+          <p class="where">German Aerospace Center (DLR), Institute of Planetary Research, Berlin</p>
+          <p class="detail">Supervisor: Dr. Hauke Hussmann. Funding: CAPES-PrInt.</p></div></li>
+        <li><span class="when">2022 – 2025</span><div>
+          <h3>Ph.D. in Space Engineering and Technology</h3>
+          <p class="where">National Institute for Space Research (INPE), Brazil</p>
+          <p class="detail"><i>Orbital dynamics and machine learning in space missions.</i> Advisor: Dr. Antonio F. B. A. Prado. Co-advisor: Dr. Safwan Aljbaae. Funding: FAPESP.</p></div></li>
+        <li><span class="when">2020 – 2022</span><div>
+          <h3>M.Sc. in Applied Physics</h3>
+          <p class="where">São Paulo State University (UNESP), Brazil</p>
+          <p class="detail"><i>Stability and resonance of planar retrograde orbits of the three-body problem in stellar and planetary systems.</i> Advisor: Prof. Maria Helena Moreira Morais. Funding: CAPES.</p></div></li>
+        <li><span class="when">2015 – 2020</span><div>
+          <h3>B.Sc. in Physics</h3>
+          <p class="where">Federal University of São Carlos (UFSCar), Brazil</p>
+          <p class="detail"><i>A low-cost microcontrolled Michelson interferometer for spectroscopy in the physics teaching laboratory.</i> Advisor: Prof. João Teles de Carvalho Neto.</p></div></li>
+      </ul>
+
+      <h3 class="sub gap-top">Research projects and groups</h3>
+      <ul class="plain">
+        <li><span class="yr">2025–2027</span><span>Deep learning for small bodies in the Solar System in the era of the LSST survey<span class="muted">With Prof. Valerio Carruba · FAPESP</span></span></li>
+        <li><span class="yr">2024–</span><span>Mean motion resonances and orbital transfers: applications to astrodynamics<span class="muted">With Dr. Antonio F. B. A. Prado and Prof. Maria Helena Moreira Morais · FAPESP</span></span></li>
+        <li><span class="yr">2022–</span><span>Orbital evolution of systems with small bodies<span class="muted">Led by Prof. Othon Cabo Winter, with Dr. Antonio F. B. A. Prado · FAPESP</span></span></li>
+        <li><span class="yr">2022–</span><span><a href="https://valeriocarruba.github.io/Site-MASB/objectives.html" target="_blank" rel="noopener noreferrer">Machine Learning Applied to Small Bodies (MASB)</a><span class="muted">Research group founded by Prof. Valerio Carruba</span></span></li>
+        <li><span class="yr">2022–</span><span>Junior researcher, Brazilian Participation Group in the Rubin Observatory LSST (BPG-LSST)<span class="muted">With Prof. Valerio Carruba · FAPESP</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="teaching">
+    <header><h2><span class="num">05</span>Teaching &amp; supervision</h2></header>
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Courses</h3>
+        <ul class="plain">
+          <li><span class="yr">Lecturer</span><span>Celestial Mechanics II<span class="muted">Graduate Program in Space Engineering, INPE</span></span></li>
+          <li><span class="yr">Postdoc</span><span>Numerical Calculus<span class="muted">One semester · UNESP</span></span></li>
+          <li><span class="yr">TA</span><span>Numerical Calculus<span class="muted">One semester · UNESP</span></span></li>
+          <li><span class="yr">TA</span><span>Computational Physics<span class="muted">One semester · UFSCar</span></span></li>
+          <li><span class="yr">TA</span><span>Physics I<span class="muted">One semester · Federal Institute of São Paulo, São José dos Campos</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Students</h3>
+        <ul class="plain">
+          <li><span class="yr">2026–</span><span>Daiane Degan<span class="muted">M.Sc. · Space debris around the Moon and co-orbital objects · UNESP</span></span></li>
+          <li><span class="yr">2026–</span><span>Victor Alves Gaspar<span class="muted">Undergraduate research · Low-energy trajectories to the Jovian system · INPE</span></span></li>
+          <li><span class="yr">2026–</span><span>Laís Florencio de Oliveira<span class="muted">Undergraduate research · The Roche limit applied to the Solar System · UFSCar</span></span></li>
+          <li><span class="yr">2025–2026</span><span>Lucas Caprio Ribeiro<span class="muted">Undergraduate research · Low satellite orbits and visibility forecast · UFSCar</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="awards">
+    <header><h2><span class="num">06</span>Awards &amp; service</h2></header>
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Awards</h3>
+        <ul class="plain">
+          <li><span class="yr">2026</span><span>Wagner Sessin Award<span class="muted">Brazilian Colloquium on Orbital Dynamics (CBDO), for early-career researchers with outstanding contributions carried out mainly in Brazil</span></span></li>
+          <li><span class="yr">2026</span><span>CELMEC Prize<span class="muted">Celestial Mechanics and Dynamical Astronomy collection, with the MASB group</span></span></li>
+          <li><span class="yr">2023</span><span>CELMEC Prize<span class="muted">Celestial Mechanics and Dynamical Astronomy collection, with the MASB group</span></span></li>
+          <li><span class="yr">2019</span><span>Valedictorian<span class="muted">B.Sc. in Physics, UFSCar</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Referee for</h3>
+        <ul class="journals">
+          <li>The Astrophysical Journal</li>
+          <li>Monthly Notices of the RAS</li>
+          <li>Celestial Mechanics and Dynamical Astronomy</li>
+          <li>Astrophysics and Space Science</li>
+          <li>Advances in Space Research</li>
+          <li>Nonlinear Dynamics</li>
+          <li>Astronomy and Computing</li>
+          <li>Scientific Reports</li>
+          <li>European Physical Journal Special Topics</li>
+          <li>Discover Space</li>
+        </ul>
+        <h3 class="sub gap-top">Tools &amp; languages</h3>
+        <p class="small">Julia · Python · Fortran · Linux/bash · LaTeX · Typst · HPC</p>
+        <p class="small">Portuguese (native) · English (advanced) · Spanish (basic)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <header><h2><span class="num">07</span>Contact</h2></header>
+    <div class="contact-grid">
+      <div>
+        <p><a class="email" href="mailto:ga.carita@unesp.br">ga.carita@unesp.br</a></p>
+        <p class="small">São Paulo State University (UNESP)<br>Department of Statistics, Applied Mathematics and Computing (DEMAC)<br>Institute of Geosciences and Exact Sciences (IGCE)<br>Rio Claro, SP, Brazil</p>
+      </div>
+      <div>
+        <h3 class="sub">Profiles</h3>
+        <!-- Fill in PERFIS at the end of the page; empty entries stay hidden. -->
+        <ul class="profiles">
+          <li data-profile="orcid" hidden><a target="_blank" rel="noopener noreferrer">ORCID</a></li>
+          <li data-profile="scholar" hidden><a target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li data-profile="lattes" hidden><a target="_blank" rel="noopener noreferrer">Lattes</a></li>
+          <li data-profile="researchgate" hidden><a target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li data-profile="github" hidden><a target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://valeriocarruba.github.io/Site-MASB/objectives.html" target="_blank" rel="noopener noreferrer">MASB group</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <blockquote>“No one teaches another, nor is anyone self-taught. Men teach each other, mediated by the world.”<cite>Paulo Freire · Pedagogy of the Oppressed</cite></blockquote>
+    <p class="copyright">© <span id="year"></span> Gabriel A. Caritá · last updated December 2026</p>
+  </div>
 </footer>
 
+<dialog id="bibtex-modal" aria-labelledby="bibtex-title">
+  <h3 id="bibtex-title">BibTeX</h3>
+  <p class="ref" id="bibtex-ref"></p>
+  <pre id="bibtex-content"></pre>
+  <div class="modal-actions">
+    <button type="button" id="bibtex-copy">Copy</button>
+    <button type="button" id="bibtex-close">Close</button>
+  </div>
+</dialog>
+
+<script src="publicacoes.js"></script>
+<script>
+// ===== Perfis acadêmicos: cole aqui os endereços (vazio = item escondido) =====
+var PERFIS = {
+  orcid: '',         // ex.: 'https://orcid.org/0000-0000-0000-0000'
+  scholar: 'https://scholar.google.com/citations?user=e6DQdCUAAAAJ',
+  lattes: 'https://busca-cv-lattes.cnpq.br/curriculo/7679494796031059',
+  researchgate: '',  // ex.: 'https://www.researchgate.net/profile/...'
+  github: ''         // ex.: 'https://github.com/usuario'
+};
+var TEM_CV_PDF = false; // true depois de colocar cv.pdf na raiz do repositório
+
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- perfis ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-profile]'), function (li) {
+    var url = PERFIS[li.getAttribute('data-profile')];
+    if (url) { li.querySelector('a').href = url; li.hidden = false; }
+  });
+  if (TEM_CV_PDF) document.getElementById('cv-link').hidden = false;
+
+  // ---------- tema ----------
+  var themeHooks = [];
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var cur = html.getAttribute('data-theme');
+    var dark = cur === 'dark' || (cur === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('gc-theme', next); } catch (e) {}
+    themeHooks.forEach(function (f) { f(); });
+  });
+
+  // ---------- publicações ----------
+  var LABEL = { all: 'All', first: 'First author', article: 'Journal articles', chapter: 'Book chapters', preprint: 'Preprints', abstract: 'Conference abstracts' };
+  var KINDTAG = { chapter: 'chapter', preprint: 'preprint', abstract: 'abstract' };
+  var PUBS = (window.PUBS || []).slice();
+  var isMe = function (a) { return /^carit/i.test(a[1]); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fold = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  function initials(given) {
+    return given.replace(/\./g, '. ').split(/\s+/).filter(Boolean).map(function (w) {
+      return w.split('-').map(function (p) { return p.charAt(0).toUpperCase() + '.'; }).join('-');
+    }).join(' ');
+  }
+  function shortName(a) { return isMe(a) ? 'G. A. Caritá' : (initials(a[0]) + ' ' + a[1]).trim(); }
+  PUBS.forEach(function (p, i) { p.idx = i; p.first = p.authors.length > 0 && isMe(p.authors[0]); });
+
+  function authorsHtml(p) {
+    var au = p.authors, n = au.length, MAX = 7, parts = [];
+    var meIdx = au.findIndex(isMe);
+    var show = n <= MAX ? au.map(function (_, i) { return i; }) : [0, 1, 2, 3, 4, 5];
+    if (n > MAX && meIdx > 5) show.push(meIdx);
+    show.forEach(function (i, k) {
+      if (k > 0 && i - show[k - 1] > 1) parts.push('…');
+      var nm = esc(shortName(au[i]));
+      parts.push(isMe(au[i]) ? '<span class="me">' + nm + '</span>' : nm);
+    });
+    var s = parts.join(', ');
+    if (n > MAX) s += (show[show.length - 1] < n - 1 ? ', …' : '') + ' <span class="mono" style="font-size:0.74rem">(' + n + ' authors)</span>';
+    return s;
+  }
+  function venueHtml(p) {
+    var s = '<i>' + esc(p.venue) + '</i>';
+    if (p.volume) s += ', ' + esc(p.volume) + (p.issue ? '(' + esc(p.issue) + ')' : '');
+    if (p.pages) s += ', ' + esc(p.pages);
+    return s;
+  }
+  function link(p) { return p.url || ('https://doi.org/' + p.doi); }
+  function bibtex(p) {
+    var fam = (p.authors[0] ? p.authors[0][1] : 'anon').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z]/g, '');
+    var w = (p.title.normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[A-Za-z]{4,}/) || ['x'])[0].toLowerCase();
+    var type = { article: 'article', chapter: 'incollection', preprint: 'misc', abstract: 'inproceedings' }[p.kind];
+    var f = [['author', p.authors.map(function (a) { return a[1] + ', ' + (isMe(a) ? 'G. A.' : initials(a[0])); }).join(' and ')],
+             ['title', '{' + p.title + '}']];
+    if (p.kind === 'article') f.push(['journal', p.venue], ['volume', p.volume], ['number', p.issue], ['pages', p.pages && p.pages.replace('-', '--')]);
+    if (p.kind === 'chapter') f.push(['booktitle', p.venue], ['pages', p.pages && p.pages.replace('-', '--')], ['publisher', p.publisher]);
+    if (p.kind === 'abstract') f.push(['booktitle', p.venue], ['publisher', p.publisher]);
+    if (p.kind === 'preprint') f.push(['howpublished', p.venue]);
+    f.push(['year', String(p.year)], ['doi', p.doi]);
+    return '@' + type + '{' + fam + p.year + w + ',\n' + f.filter(function (x) { return x[1]; })
+      .map(function (x) { return '  ' + x[0] + ' = {' + x[1] + '}'; }).join(',\n') + '\n}';
+  }
+
+  var state = { filter: 'all', q: '' };
+  var match = {
+    all: function () { return true; }, first: function (p) { return p.first; },
+    article: function (p) { return p.kind === 'article'; }, chapter: function (p) { return p.kind === 'chapter'; },
+    preprint: function (p) { return p.kind === 'preprint'; }, abstract: function (p) { return p.kind === 'abstract'; }
+  };
+  var filtersEl = document.getElementById('pub-filters');
+  Object.keys(LABEL).forEach(function (k) {
+    var n = PUBS.filter(match[k]).length; if (!n) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'filter'; b.dataset.k = k;
+    b.innerHTML = esc(LABEL[k]) + '<span class="n">' + n + '</span>';
+    b.addEventListener('click', function () { state.filter = k; renderList(); });
+    filtersEl.appendChild(b);
+  });
+  var searchEl = document.createElement('input');
+  searchEl.type = 'search'; searchEl.id = 'pub-search'; searchEl.placeholder = 'Search…'; searchEl.setAttribute('aria-label', 'Search title, author or journal');
+  searchEl.addEventListener('input', function () { state.q = fold(searchEl.value.trim()); renderList(); });
+  filtersEl.appendChild(searchEl);
+
+  var arts = PUBS.filter(function (p) { return p.kind === 'article' && p.note !== 'erratum'; });
+  document.getElementById('pub-stats').innerHTML =
+    '<div class="stat"><b>' + arts.length + '</b><span>journal articles</span></div>' +
+    '<div class="stat"><b>' + arts.filter(function (p) { return p.first; }).length + '</b><span>as first author</span></div>' +
+    '<div class="stat"><b>' + PUBS.length + '</b><span>publications in total</span></div>';
+
+  function renderList() {
+    Array.prototype.forEach.call(filtersEl.querySelectorAll('.filter'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === state.filter)); });
+    var list = PUBS.filter(match[state.filter]).filter(function (p) {
+      if (!state.q) return true;
+      return fold(p.title + ' ' + p.venue + ' ' + p.year + ' ' + p.authors.map(function (a) { return a.join(' '); }).join(' ')).indexOf(state.q) >= 0;
+    });
+    var out = document.getElementById('pub-out');
+    if (!list.length) { out.innerHTML = '<p class="empty">No publication matches this filter.</p>'; return; }
+    var h = '', year = null;
+    list.forEach(function (p) {
+      if (p.year !== year) { if (year !== null) h += '</ul></div>'; year = p.year; h += '<div class="year-group"><p class="year-head">' + year + '</p><ul class="pub-list">'; }
+      var tags = (p.first ? '<span class="tag first">first author</span>' : '') +
+                 (p.note === 'erratum' ? '<span class="tag">erratum</span>' : '') +
+                 (KINDTAG[p.kind] ? '<span class="tag">' + KINDTAG[p.kind] + '</span>' : '');
+      h += '<li><p class="title">' + esc(p.title) + tags + '</p>' +
+           '<p class="authors">' + authorsHtml(p) + '</p>' +
+           '<p class="venue">' + venueHtml(p) +
+           '<span class="pub-actions"><a href="' + esc(link(p)) + '" target="_blank" rel="noopener noreferrer">' + (p.url ? 'arXiv' : 'DOI') + '</a>' +
+           '<span class="sep">·</span><button type="button" data-bib="' + p.idx + '">BibTeX</button></span></p></li>';
+    });
+    out.innerHTML = h + '</ul></div>';
+  }
+  renderList();
+
+  var modal = document.getElementById('bibtex-modal'), pre = document.getElementById('bibtex-content');
+  document.getElementById('pub-out').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bib]'); if (!b) return;
+    var p = PUBS[+b.getAttribute('data-bib')];
+    document.getElementById('bibtex-ref').textContent = p.title;
+    pre.textContent = bibtex(p);
+    if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
+  });
+  document.getElementById('bibtex-close').addEventListener('click', function () { modal.close(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+  document.getElementById('bibtex-copy').addEventListener('click', function () {
+    var btn = this;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {});
+  });
+
+  // =====================================================================
+  //  Animações. Unidades: distância Terra–Lua = 1, movimento médio da Lua = 1
+  //  (1 unidade de tempo = 4.348 dias), GM do corpo central = 1 (dois corpos).
+  //  Retrógrado = sentido horário; a Lua (perturbador) gira no sentido anti-horário.
+  // =====================================================================
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TU_DAYS = 4.34811305;
+  function kepler(M, e) {
+    M = ((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    var E = e < 0.8 ? M : Math.PI;
+    for (var k = 0; k < 50; k++) { var d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= d; if (Math.abs(d) < 1e-12) break; }
+    return E;
+  }
+  // posição na elipse (a, e) a partir do pericentro, para anomalia média M: [r, anomalia verdadeira f]
+  function onEllipse(a, e, M) {
+    var E = kepler(M, e), x = a * (Math.cos(E) - e), y = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    var f = Math.atan2(y, x); if (f < 0) f += 2 * Math.PI;
+    return [Math.hypot(x, y), f + 2 * Math.PI * Math.floor(M / (2 * Math.PI))];
+  }
+  function palette() {
+    var s = getComputedStyle(html);
+    var g = function (v) { return s.getPropertyValue(v).trim(); };
+    return { navy: g('--navy'), gold: g('--gold'), faint: g('--ink-3'), ink2: g('--ink-2'), paper: g('--raised') };
+  }
+  function Surface(canvas) {
+    this.c = canvas; this.ctx = canvas.getContext('2d'); this.resize();
+  }
+  Surface.prototype.resize = function () {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = this.c.clientWidth || 300;
+    this.c.width = Math.round(w * dpr); this.c.height = Math.round(w * dpr);
+    this.dpr = dpr; this.W = this.c.width;
+  };
+  Surface.prototype.begin = function (scaleR) {
+    var ctx = this.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, this.W, this.W);
+    this.C = this.W / 2; this.S = (this.W * 0.40) / scaleR; return ctx;
+  };
+  Surface.prototype.X = function (p) { return this.C + this.S * p[0]; };
+  Surface.prototype.Y = function (p) { return this.C - this.S * p[1]; };
+  Surface.prototype.path = function (pts, n, color, width, dash) {
+    if (n < 2) return; var ctx = this.ctx;
+    ctx.strokeStyle = color; ctx.lineWidth = width * this.dpr; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.setLineDash(dash ? dash.map(function (v) { return v * this.dpr; }, this) : []);
+    ctx.beginPath(); ctx.moveTo(this.X(pts[0]), this.Y(pts[0]));
+    for (var i = 1; i < n; i++) ctx.lineTo(this.X(pts[i]), this.Y(pts[i]));
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  Surface.prototype.circle = function (r, color) {
+    var ctx = this.ctx; ctx.strokeStyle = color; ctx.lineWidth = 1 * this.dpr; ctx.setLineDash([3 * this.dpr, 5 * this.dpr]);
+    ctx.beginPath(); ctx.arc(this.C, this.C, r * this.S, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+  };
+  Surface.prototype.dot = function (p, rad, color, ring) {
+    var ctx = this.ctx; ctx.beginPath(); ctx.arc(this.X(p), this.Y(p), rad * this.dpr, 0, 2 * Math.PI);
+    if (ring) { ctx.strokeStyle = color; ctx.lineWidth = 1.5 * this.dpr; ctx.stroke(); } else { ctx.fillStyle = color; ctx.fill(); }
+  };
+  Surface.prototype.text = function (p, str, color, dx, dy, align) {
+    var ctx = this.ctx; ctx.fillStyle = color; ctx.font = (11 * this.dpr) + "px 'IBM Plex Mono', monospace";
+    ctx.textAlign = align || 'left';
+    var x = this.X(p) + dx * this.dpr, y = this.Y(p) + dy * this.dpr;
+    ctx.lineJoin = 'round'; ctx.strokeStyle = palette().paper; ctx.lineWidth = 4 * this.dpr; ctx.strokeText(str, x, y);
+    ctx.fillText(str, x, y);
+  };
+  function visible(el, cb) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }, { threshold: 0.05 }).observe(el);
+  }
+
+  // ---------- Fig. 1: órbitas retrógradas ressonantes no referencial girante ----------
+  (function () {
+    var surf = new Surface(document.getElementById('res-canvas')), tag = document.getElementById('res-tag');
+    // r = T/T' (razão entre o período da partícula e o do perturbador); a = (T/T')^(2/3)
+    var CASES = [{ r: [1, 2], e: 0.7, w: 0 }, { r: [1, 1], e: 0.75, w: 0 }, { r: [2, 1], e: 0.6, w: Math.PI }];
+    function build(c) {
+      var ratio = c.r[0] / c.r[1], n = 1 / ratio, a = Math.pow(ratio, 2 / 3), tEnd = 2 * Math.PI * c.r[0], N = 1600, pts = [], R = 1.08;
+      for (var i = 0; i <= N; i++) {
+        var t = tEnd * i / N, rf = onEllipse(a, c.e, n * t), th = -rf[1] - c.w - t;
+        pts.push([rf[0] * Math.cos(th), rf[0] * Math.sin(th)]); R = Math.max(R, rf[0]);
+      }
+      return { pts: pts, R: R * 1.08 };
+    }
+    var curves = CASES.map(build), idx = 0, prog = REDUCE ? 1 : 0, hold = 0, on = true, raf = null;
+    function draw() {
+      var col = palette(), cur = curves[idx];
+      surf.begin(cur.R); surf.circle(1, col.faint);
+      var m = Math.max(2, Math.floor(cur.pts.length * prog));
+      surf.path(cur.pts, m, col.navy, 1.6);
+      surf.dot(cur.pts[m - 1], 3.5, col.navy);
+      surf.dot([0, 0], 6, col.gold); surf.dot([1, 0], 4, col.faint);
+      tag.textContent = 'T/T′ = ' + CASES[idx].r[0] + '/' + CASES[idx].r[1];
+    }
+    function step() {
+      raf = null; if (!on) return;
+      if (hold > 0) hold--; else { prog += 0.0026; if (prog >= 1) { prog = 1; hold = 140; } }
+      if (prog >= 1 && hold === 0) { idx = (idx + 1) % CASES.length; prog = 0; }
+      draw(); raf = requestAnimationFrame(step);
+    }
+    draw();
+    if (!REDUCE) visible(surf.c, function (v) { on = v; if (v && !raf) raf = requestAnimationFrame(step); });
+    themeHooks.push(draw);
+    window.addEventListener('resize', function () { surf.resize(); draw(); });
+  })();
+
+  // ---------- Fig. 2: transferência LEO → órbita retrógrada ressonante (T/T_Lua = 1/2) ----------
+  (function () {
+    var si = new Surface(document.getElementById('tr-inertial')), sr = new Surface(document.getElementById('tr-rotating'));
+    var phaseEl = document.getElementById('tr-phase'), timeEl = document.getElementById('tr-time');
+    var rLEO = 6578 / 384400;                 // 200 km de altitude
+    var aT = Math.pow(0.5, 2 / 3), eT = 0.5;  // alvo: T/T_Lua = 1/2, e = 0.5
+    var rA = aT * (1 + eT);                   // apogeu do alvo = apogeu da transferência
+    var aX = (rLEO + rA) / 2, eX = (rA - rLEO) / (rA + rLEO), nX = Math.pow(aX, -1.5), nT = Math.pow(aT, -1.5);
+    var tArr = Math.PI / nX;                  // meia elipse de transferência
+    var tEnd = tArr + 2 * Math.PI;            // depois da chegada: um período sinódico (a curva girante fecha)
+    var lam0 = -tArr;                         // fase da Lua: oposta ao apogeu na chegada (configuração simétrica)
+    var N = 2400, I = [], Rr = [], moon = [], t = [], kArr = 0;
+    for (var i = 0; i <= N; i++) {
+      // amostragem mais densa na transferência (rápida perto do perigeu)
+      var u = i / N, ti = u < 0.3 ? tArr * Math.pow(u / 0.3, 2) : tArr + (tEnd - tArr) * (u - 0.3) / 0.7, rf, th;
+      if (ti <= tArr) { rf = onEllipse(aX, eX, nX * ti); th = -rf[1]; kArr = i; }
+      else { rf = onEllipse(aT, eT, Math.PI + nT * (ti - tArr)); th = -rf[1]; }
+      var lam = lam0 + ti, p = [rf[0] * Math.cos(th), rf[0] * Math.sin(th)];
+      I.push(p); moon.push([Math.cos(lam), Math.sin(lam)]); t.push(ti);
+      Rr.push([p[0] * Math.cos(-lam) - p[1] * Math.sin(-lam), p[0] * Math.sin(-lam) + p[1] * Math.cos(-lam)]);
+    }
+    var R = 1.12, k = REDUCE ? N : 0, hold = 0, on = true, raf = null;
+    // velocidade da animação em índices por quadro: mais lenta na transferência
+    function speed(i) { return i < kArr ? 2.6 : 3.2; }
+    function frame(s, pts, moonPt, col) {
+      s.begin(R); s.circle(1, col.faint);
+      var a = Math.min(k, kArr) + 1;
+      s.path(pts, a, col.gold, 1.8);
+      if (k > kArr) s.path(pts.slice(kArr), k - kArr + 1, col.navy, 1.6);
+      s.dot([0, 0], 5.5, col.gold); s.dot(moonPt, 4, col.ink2);
+      s.dot(pts[0], 7, col.gold, true); s.text(pts[0], 'Δv₁', col.ink2, 9, -9);
+      if (k >= kArr) { s.dot(pts[kArr], 7, col.gold, true); s.text(pts[kArr], 'Δv₂', col.ink2, -10, -10, 'right'); }
+      s.dot(pts[k], 3.5, col.navy);
+      s.text(moonPt, 'Moon', col.ink2, 8, 14);
+      s.text([0, 0], 'Earth', col.ink2, 0, 22, 'center');
+    }
+    function draw() {
+      var col = palette();
+      frame(si, I, moon[k], col); frame(sr, Rr, [1, 0], col);
+      var days = t[k] * TU_DAYS;
+      timeEl.textContent = 't = ' + days.toFixed(1) + ' days';
+      phaseEl.textContent = k < 12 ? 'departure from LEO · Δv₁' : k < kArr ? 'coast on the transfer ellipse' :
+        k < kArr + 40 ? 'insertion at apogee · Δv₂' : 'retrograde resonant orbit · T/T_Moon = 1/2';
+    }
+    function step() {
+      raf = null; if (!on) return;
+      if (hold > 0) { hold--; if (hold === 0) k = 0; }
+      else { k = Math.min(N, Math.round(k + speed(k))); if (k >= N) hold = 200; }
+      draw(); raf = requestAnimationFrame(step);
+    }
+    draw();
+    if (!REDUCE) visible(si.c, function (v) { on = v; if (v && !raf) raf = requestAnimationFrame(step); });
+    document.getElementById('tr-replay').addEventListener('click', function () {
+      k = 0; hold = 0; if (REDUCE) { k = N; draw(); }
+    });
+    themeHooks.push(draw);
+    window.addEventListener('resize', function () { si.resize(); sr.resize(); draw(); });
+  })();
+})();
+</script>
 </body>
 </html>
